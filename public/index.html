@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gestionnaire de taches</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Gestionnaire de taches</h1>
+
+      <form id="task-form" data-testid="task-form">
+        <input
+          type="text"
+          name="title"
+          data-testid="task-title-input"
+          placeholder="Titre de la tache"
+          required
+        />
+        <select name="priority" data-testid="task-priority-select">
+          <option value="low">Basse</option>
+          <option value="medium" selected>Moyenne</option>
+          <option value="high">Haute</option>
+        </select>
+        <input type="date" name="dueDate" data-testid="task-duedate-input" />
+        <button type="submit" data-testid="task-submit-button">Ajouter</button>
+      </form>
+
+      <p id="form-error" data-testid="form-error" class="error" hidden></p>
+
+      <section>
+        <h2>
+          Taches
+          <span data-testid="late-count-badge">(0 en retard)</span>
+        </h2>
+        <ul id="task-list" data-testid="task-list"></ul>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "task-manager-tdd",
+  "version": "1.0.0",
+  "description": "Gestionnaire de taches - mini-projet QA/TDD",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install --with-deps chromium"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.1"
+  }
+}
