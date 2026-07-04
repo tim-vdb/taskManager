@@ -93,6 +93,34 @@ La pipeline GitHub Actions (`.github/workflows/ci.yml`) se déclenche sur chaque
 pull request vers `main` : installation des dépendances, tests unitaires, tests
 d'intégration, puis test E2E Playwright. Voir `QA_REPORT.md` pour le détail.
 
+## Preuve d'exécution des tests
+
+Sortie réelle de `npm test` (unitaires + intégration) puis `npx playwright test` (E2E),
+capturée dans [`test-execution-proof.txt`](./test-execution-proof.txt) :
+
+```
+> task-manager-tdd@1.0.0 test
+> vitest run
+
+ RUN  v2.1.9 E:/Projet/tp-note-tests
+
+ ✓ tests/unit/taskService.test.js (12 tests) 6ms
+ ✓ tests/integration/tasks.api.test.js (6 tests) 66ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+
+---E2E---
+
+Running 3 tests using 3 workers
+
+  ok 3 e2e\task-creation.spec.js:31:1 › une tache sans titre affiche une erreur et n'est pas creee (181ms)
+  ok 1 e2e\task-creation.spec.js:3:1 › un utilisateur cree une tache et la voit apparaitre dans la liste (249ms)
+  ok 2 e2e\task-creation.spec.js:17:1 › marquer une tache comme terminee met a jour son affichage (300ms)
+
+  3 passed (1.7s)
+```
+
 ## Rapport QA
 
 Voir [QA_REPORT.md](./QA_REPORT.md) pour la stratégie de tests, la démarche TDD documentée

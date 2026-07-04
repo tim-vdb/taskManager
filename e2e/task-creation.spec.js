@@ -34,8 +34,7 @@ test("une tache sans titre affiche une erreur et n'est pas creee", async ({ page
   const before = await page.getByTestId("task-item").count();
 
   await page.getByTestId("task-title-input").fill("   ");
-  // Le champ required HTML bloque la soumission native ; on force via l'API pour
-  // valider le retour d'erreur du serveur affiche cote client.
+  // required HTML bloque la soumission native ; on appelle l'API directement.
   await page.evaluate(async () => {
     const res = await fetch("/api/tasks", {
       method: "POST",
